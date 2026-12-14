@@ -181,7 +181,7 @@ with st.sidebar:
                      "Upload an X-ray to begin" if ok and not name else ("Image loaded" if ok else "Training required")),
                 unsafe_allow_html=True)
     st.markdown('<p class="note" style="margin-top:1rem">Educational project. Results are probabilities estimated by a computer program, '
-                'not a diagnosis, and must not be used for medical decisions.</p>', unsafe_allow_html=True)
+                'not a diagnosis, and must not be used for medical decisions. Do not upload images that show a name or other personal data.</p>', unsafe_allow_html=True)
 
 # --------------------------------------------------------------- page 1 ----
 if page == "X-ray Analysis":
