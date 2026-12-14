@@ -46,6 +46,23 @@ application (analysis, results, Grad-CAM heat-maps, AI assistant).
 
 ![Precision-recall curves](results/pr_internal_test.png)
 
+### Confusion matrices (internal test)
+
+![Confusion matrices](results/confusion_internal_test.png)
+
+### Calibration
+
+![Calibration](results/calibration.png)
+
+## Grad-CAM heat-maps
+
+For any finding, the **Grad-CAM** page colours the regions of the X-ray that influenced the network's output the most
+(blue = low influence, red = high). It is computed from the last feature maps of DenseNet121 (`gradcam_map` and
+`overlay_cam` in `model.py`), and notebook 02 includes a check of how faithful the maps are.
+
+A heat-map explains the output; it does not outline a lesion. It can be drawn even when the probability is low, and in
+some cases it highlights areas outside the lungs, so it should be read with caution.
+
 ## Data decisions
 
 | Problem | Treatment |
@@ -86,15 +103,6 @@ application (analysis, results, Grad-CAM heat-maps, AI assistant).
    python -m streamlit run app.py
    ```
    Open http://localhost:8501. After re-training, refresh the page.
-
-## What to hand in
-The project folder without the dataset and without `.env`; with `checkpoints/best_model.pth` and `outputs/` after training.
-
-## Tested and not tested
-
-Tested on synthetic CheXpert-style data, CPU only: both notebooks run top to bottom; leakage assertions; masked loss; checkpoint save/load; the picture check and decision levels (unit checks); the GUI in a headless browser; the assistant's instructions and retrieved knowledge searched for technical words; model fallback and error messages with a mocked Groq client.
-
-**Not tested - needs your machine:** real CheXpert images, GPU speed and memory, real accuracy figures (they come from notebook 02 after training), how often the input guard wrongly rejects real X-rays (notebook 02 section 9.7 measures it), and the real Groq model's answers.
 
 ## Limitations
 * Training labels come from an automatic report labeler and contain noise; `valid.csv` is small.
