@@ -1,0 +1,26 @@
+{
+ "labels_recommended": [
+  "Enlarged Cardiomediastinum",
+  "Cardiomegaly",
+  "Lung Opacity",
+  "Edema",
+  "Consolidation",
+  "Pneumonia",
+  "Atelectasis",
+  "Pneumothorax",
+  "Pleural Effusion",
+  "Support Devices"
+ ],
+ "images_per_label": 6000,
+ "healthy_images": 6000,
+ "training_images": 33144,
+ "rules": {
+  "min_train_positives": 5000,
+  "max_uncertain_per_positive": 2.0,
+  "min_valid_positives": 30
+ },
+ "train_rows": 223414,
+ "valid_rows": 234,
+ "patients_train": 64540,
+ "patient_overlap_train_valid": 0
+}
